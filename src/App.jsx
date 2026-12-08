@@ -392,7 +392,7 @@ export default function App() {
 
       <div className="flex min-h-0 flex-1">
         <aside
-          data-mobile-hidden={view !== 'edit' ? '1' : '0'}
+          data-mobile-hidden={view === 'preview' ? '1' : '0'}
           className="app-aside min-h-0 flex-col border-r border-line bg-[#fbfcfd]"
         >
           <div className="flex flex-none gap-1 overflow-x-auto border-b border-line bg-white px-2 py-1.5">
@@ -419,7 +419,7 @@ export default function App() {
           <div className="min-h-0 flex-1 overflow-y-auto p-3">{panel}</div>
         </aside>
 
-        <main data-mobile-hidden={view === 'edit' ? '1' : '0'} className="app-main min-h-0 flex-1 flex-col">
+        <main data-mobile-hidden={view === 'preview' ? '0' : '1'} className="app-main min-h-0 flex-1 flex-col">
           <div className="flex flex-none flex-wrap items-center gap-1.5 border-b border-line bg-white px-2.5 py-2">
             {STYLES.map((s) => (
               <Chip

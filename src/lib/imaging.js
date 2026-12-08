@@ -235,17 +235,20 @@ export async function capturePage(spec, photos, opts = {}) {
     return P.getPropertyValue('--bg').trim() || '#ffffff';
   })();
   const shot = format === 'png' ? toPng : toJpeg;
-  const options = {
-    pixelRatio: scale,
-    backgroundColor: bg,
-    cacheBust: false,
-    ...(format === 'png' ? {} : { quality: 0.92 }),
-  };
 
   const shots = [];
   try {
     for (let i = 0; i < sections.length; i += 1) {
       onProgress(i + 1, sections.length);
+      // 섹션이 스스로 가진 배경(마무리=진한 면 등)을 덮어쓰지 않도록, 그 섹션의 실제 배경색을 넘긴다
+      const own = getComputedStyle(sections[i]).backgroundColor;
+      const sectionBg = !own || own === 'rgba(0, 0, 0, 0)' || own === 'transparent' ? bg : own;
+      const options = {
+        pixelRatio: scale,
+        backgroundColor: sectionBg,
+        cacheBust: false,
+        ...(format === 'png' ? {} : { quality: 0.92 }),
+      };
       // eslint-disable-next-line no-await-in-loop
       const url = await shot(sections[i], options);
       shots.push({ url, height: sections[i].getBoundingClientRect().height * scale });
