@@ -1,0 +1,118 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Tailwind preflight 를 끈 대신 필요한 최소 리셋만 (상세페이지 미리보기 안쪽은 .dp-page 가 따로 처리) */
+button { font: inherit; background: none; border: 0; color: inherit; cursor: pointer; }
+input, textarea, select { font: inherit; color: inherit; }
+a { color: inherit; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f6f7f9;
+  color: #101418;
+  font-family: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+/* 스크롤바를 가볍게 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #d5d9df;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 text-[13.5px] font-semibold transition
+      border border-line bg-white text-ink hover:bg-[#f3f5f7] active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply border-transparent bg-brand text-white hover:bg-[#285c4b];
+  }
+  .btn-dark {
+    @apply border-transparent bg-ink text-white hover:bg-black;
+  }
+  .btn-sm {
+    @apply rounded-lg px-2.5 py-1.5 text-[12.5px];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-3 py-1.5 text-[12.5px] font-semibold text-sub transition hover:border-[#c9d0d6] hover:text-ink;
+  }
+  .chip-on {
+    @apply border-transparent bg-ink text-white hover:text-white;
+  }
+  .field-label {
+    @apply mb-1.5 block text-[12.5px] font-semibold text-sub;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2 text-[14px] text-ink outline-none transition
+      placeholder:text-[#a6adb7] focus:border-brand focus:ring-2 focus:ring-brand/15;
+  }
+  .textarea {
+    @apply input resize-y leading-relaxed;
+  }
+  .card {
+    @apply rounded-2xl border border-line bg-white p-4 shadow-card;
+  }
+  .section-title {
+    @apply text-[15px] font-bold text-ink;
+  }
+  .help {
+    @apply mt-1 text-[11.5px] leading-relaxed text-[#8a929c];
+  }
+}
+
+.dp-scale {
+  transform-origin: top left;
+}
+
+/* 데스크톱: 편집 패널 + 미리보기 나란히 / 모바일: 한 화면씩 */
+.app-aside,
+.app-main {
+  display: flex;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .app-aside {
+    width: 424px;
+    flex: none;
+  }
+  .app-main {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+  .app-aside[data-mobile-hidden],
+  .app-main[data-mobile-hidden] {
+    display: flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-aside[data-mobile-hidden='1'],
+  .app-main[data-mobile-hidden='1'] {
+    display: none;
+  }
+}
+
+/* 미리보기 안에서 링크·입력이 눌리지 않게 */
+.preview-lock {
+  pointer-events: none;
+  user-select: none;
+}
