@@ -239,6 +239,8 @@ export async function capturePage(spec, photos, opts = {}) {
   const shots = [];
   try {
     for (let i = 0; i < sections.length; i += 1) {
+      // 높이가 0 인 섹션(사진 없는 장면 등)은 캡처할 것이 없다 — 건너뛴다
+      if (sections[i].getBoundingClientRect().height < 2) continue;
       onProgress(i + 1, sections.length);
       // 섹션이 스스로 가진 배경(마무리=진한 면 등)을 덮어쓰지 않도록, 그 섹션의 실제 배경색을 넘긴다
       const own = getComputedStyle(sections[i]).backgroundColor;

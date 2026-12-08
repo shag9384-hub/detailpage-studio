@@ -135,7 +135,7 @@ function sectionHtml(s, k, spec, photos) {
     }
     case 'scene': {
       const url = photoUrl(photos, s.image);
-      return `<section class="scene" data-section="${k}" data-type="scene">${
+      return `<section class="scene${url ? '' : ' empty'}" data-section="${k}" data-type="scene">${
         url ? `<div class="ph" style="height:${s.height || 900}px"><img src="${url}" alt=""></div>` : ''
       }<div class="cap">${rich(s.caption || '')}</div></section>`;
     }

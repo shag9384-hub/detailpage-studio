@@ -47,6 +47,7 @@ export default function SectionsPanel({ spec, setSpec, photos, openIndex, setOpe
               <button
                 key={t}
                 type="button"
+                data-testid={`add-type-${t}`}
                 onClick={() => add(t)}
                 className="rounded-lg border border-line px-1 py-2 text-[11.5px] font-semibold text-sub hover:border-brand hover:bg-[#f7fbf8] hover:text-[#2f6b57]"
               >

@@ -75,6 +75,9 @@ export const DETAIL_CSS = `
 /* 장면 */
 .dp-page .scene { padding: 0; }
 .dp-page .scene .ph { border-radius: 0; height: 900px; }
+.dp-page .scene.empty { min-height: 360px; background: var(--tint); }
+.dp-page .scene.empty .cap { color: var(--ink); text-shadow: none; }
+.dp-page .scene.empty::after { display: none; }
 .dp-page .scene .cap { position: absolute; left: 64px; right: 64px; bottom: 64px; color: #fff; font-weight: 800; font-size: 42px; line-height: 1.35; text-shadow: 0 2px 20px rgb(0 0 0 / .45); z-index: 1; }
 .dp-page .scene::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .45)); }
 
