@@ -4,3 +4,6 @@ dist-ssr
 .DS_Store
 *.local
 .vercel
+
+# Cloudflare Wrangler 로컬 상태
+.wrangler/

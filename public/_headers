@@ -1,0 +1,11 @@
+# Cloudflare Pages 헤더 설정 — vercel.json 의 headers 이전
+# (public/ 에 두면 Vite 빌드가 dist/_headers 로 복사한다)
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/samples/*
+  Cache-Control: public, max-age=604800
