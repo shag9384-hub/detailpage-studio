@@ -3,7 +3,7 @@
 사진과 상품 정보만 넣으면 **스마트스토어(860px) · 쿠팡(780px) · 토스(1080px)** 규격의 상품 상세페이지를 만들어 주는 0원 무서버 웹앱입니다.
 open-studio 의 `detailpage` 스킬(섹션 구조 · 5가지 스타일 · 브랜드 색 대비 계산 · 과장광고 점검)을 브라우저에서 그대로 쓸 수 있게 옮겼습니다.
 
-- 라이브: https://detailpage-studio.vercel.app
+- 라이브: https://detailpage-studio.pages.dev
 - 구성: Vite + React + Tailwind (정적 빌드, 서버·DB 없음) — Vercel 무료 플랜 0원
 
 ## 되는 일
